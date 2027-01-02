@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AxisX Pro | Labor-Management Meetings Demo</title>
+  <meta name="description" content="See how AxisX Pro helps management and union prepare, conduct, and follow through on labor-management meetings.">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#101e2c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AxisX Pro | Labor-Management Meetings Demo">
+  <meta property="og:description" content="See how AxisX Pro supports ongoing labor-management collaboration: a 1-minute, 48-second product walkthrough.">
+  <meta property="og:url" content="https://axisxpro.com/lmdemo/">
+  <meta property="og:image" content="https://axisxpro.com/lmdemo/brand-preview.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="AxisX Pro. Labor-Management Meetings Demo.">
+  <link rel="icon" type="image/x-icon" sizes="any" href="/favicon.ico?v=1">
+  <link rel="apple-touch-icon" href="/axisx-icon.png?v=1">
+  <style>
+    :root{color-scheme:dark;--fg:#dce6ee;--muted:#b4c8d4;--teal:#89c6bb;--line:#344d5e}
+    *{box-sizing:border-box}
+    html{min-height:100%;background:#101e2c}
+    body{margin:0;min-height:100svh;color:var(--fg);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 65% 15%,#20394a,#101e2c 70%);display:flex;flex-direction:column}
+    main{width:min(100%,1100px);margin:0 auto;flex:1;min-width:0;padding:clamp(22px,5vw,48px) max(16px,env(safe-area-inset-right)) 30px max(16px,env(safe-area-inset-left));display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;gap:clamp(14px,2.5vw,24px)}
+    .logo{display:block;width:min(280px,68vw);height:auto;max-width:100%}
+    .eyebrow{font-size:12px;color:var(--teal);font-weight:700;text-transform:uppercase;letter-spacing:.16em;margin:0}
+    h1{font-size:clamp(30px,4.4vw,48px);line-height:1.08;letter-spacing:-.035em;margin:5px 0 0;font-weight:600}
+    .player{width:100%;background:#0c1720;border:1px solid #3e5b69;border-radius:14px;overflow:hidden;box-shadow:0 20px 58px #09131e70;line-height:0;position:relative}
+    video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101e2c;object-fit:contain;max-width:100%}
+    video:focus-visible{outline:3px solid #70d1bf;outline-offset:-3px}
+    .play-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 18px;width:100%;margin-top:-4px}
+    .play-button{font:700 16px/1.2 system-ui,-apple-system,sans-serif;color:#0e2024;background:#80d2c1;border:1px solid #a9e5da;border-radius:10px;padding:14px 24px;min-height:48px;min-width:180px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+    .play-button:hover{background:#a1e5d8}.play-button:focus-visible,.direct-link:focus-visible{outline:3px solid #d1faed;outline-offset:3px}
+    .direct-link{color:var(--muted);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px;display:inline-flex;min-height:44px;align-items:center;justify-content:center}
+    .play-status{color:var(--muted);font-size:13px;margin:0;max-width:40rem}.play-status[hidden]{display:none}
+    @media(max-width:600px){.play-actions{flex-direction:column;gap:6px}.play-button{width:100%;max-width:330px}.direct-link{min-height:40px}}
+    .note{margin:0;color:var(--muted);font-size:clamp(12px,2.1vw,14px);line-height:1.6}
+    .note span{color:#8cbcb6}
+    footer{width:100%;text-align:center;padding:16px 14px max(16px,env(safe-area-inset-bottom));border-top:1px solid #344454;color:#a7bac8;font-size:13px}
+    @media(max-width:600px){main{justify-content:flex-start;padding-top:max(24px,env(safe-area-inset-top));gap:17px}.logo{width:min(230px,60vw)}.player{border-radius:10px}.note{max-width:32em}}
+    @media(max-height:600px) and (orientation:landscape){main{padding-top:15px;gap:12px}.logo{width:160px}h1{font-size:26px}.player{max-width:700px}}
+  </style>
+</head>
+<body>
+  <main aria-label="AxisX Pro Labor-Management Meetings Demo">
+    <img class="logo" src="/axisx-pro-logo-no-period.svg" width="1050" height="305" alt="AxisX Pro — beyond the bargaining table">
+    <header>
+      <p class="eyebrow">Product preview</p>
+      <h1>Labor-Management Meetings Demo</h1>
+    </header>
+    <div class="player">
+      <video id="demo" src="/lmdemo/axisx-lm-compatible.mp4" controls playsinline webkit-playsinline preload="metadata" poster="/lmdemo/brand-preview.jpg" width="1280" height="720" aria-label="AxisX Pro labor-management meetings demo video">
+        Your browser does not support embedded video. <a href="/lmdemo/axisx-lm-compatible.mp4">Open the complete video</a>.
+      </video>
+    </div>
+    <div class="play-actions">
+      <button type="button" class="play-button" id="play-demo" aria-controls="demo"><span id="play-symbol" aria-hidden="true">▶</span><span id="play-label">Play Labor-Management Meetings Demo</span></button>
+      <a class="direct-link" href="/lmdemo/axisx-lm-compatible.mp4" target="_blank" rel="noopener noreferrer">Open video directly ↗</a>
+    </div>
+    <p class="play-status" role="status" id="play-status" hidden></p>
+    <p class="note"><strong>1:48</strong> <span>·</span> Full-screen playback is available.<br>Prototype demonstration using fictional records.</p>
+  </main>
+  <footer>© 2027 AxisX Pro · Coming Soon</footer>
+  <script>
+  (() => {
+    const video=document.getElementById('demo');
+    const button=document.getElementById('play-demo');
+    const label=document.getElementById('play-label');
+    const symbol=document.getElementById('play-symbol');
+    const status=document.getElementById('play-status');
+    const setStatus=(message)=>{status.textContent=message;status.hidden=!message;};
+    const refresh=()=>{label.textContent=video.ended?'Play Again':video.paused?'Play Labor-Management Meetings Demo':'Pause Demo';symbol.textContent=video.paused||video.ended?'▶':'Ⅱ';};
+    const fail=()=>{setStatus('Playback could not start here. Open the video directly, or open this page in Safari and try again.');refresh();};
+    button.addEventListener('click',()=>{
+      if(!video.paused&&!video.ended){video.pause();refresh();return;}
+      setStatus('Starting video…');
+      try {
+        if(video.ended)video.currentTime=0;
+        if(video.error)video.load();
+        const result=video.play();
+        if(result&&typeof result.catch==='function')result.catch(fail);
+      } catch(error){fail();}
+    });
+    video.addEventListener('playing',()=>{setStatus('');refresh();});
+    video.addEventListener('play',refresh);
+    video.addEventListener('pause',()=>{setStatus('');refresh();});
+    video.addEventListener('ended',()=>{setStatus('');refresh();});
+    video.addEventListener('error',fail);
+    refresh();
+  })();
+  </script>
+</body>
+</html>
+
