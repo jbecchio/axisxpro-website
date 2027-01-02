@@ -30,6 +30,12 @@
     .player{width:100%;background:#0c1720;border:1px solid #3e5b69;border-radius:14px;overflow:hidden;box-shadow:0 20px 58px #09131e70;line-height:0;position:relative}
     video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#101e2c;object-fit:contain;max-width:100%}
     video:focus-visible{outline:3px solid #70d1bf;outline-offset:-3px}
+    .play-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 18px;width:100%;margin-top:-4px}
+    .play-button{font:700 16px/1.2 system-ui,-apple-system,sans-serif;color:#0e2024;background:#80d2c1;border:1px solid #a9e5da;border-radius:10px;padding:14px 24px;min-height:48px;min-width:180px;cursor:pointer;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+    .play-button:hover{background:#a1e5d8}.play-button:focus-visible,.direct-link:focus-visible{outline:3px solid #d1faed;outline-offset:3px}
+    .direct-link{color:var(--muted);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:4px;display:inline-flex;min-height:44px;align-items:center;justify-content:center}
+    .play-status{color:var(--muted);font-size:13px;margin:0;max-width:40rem}.play-status[hidden]{display:none}
+    @media(max-width:600px){.play-actions{flex-direction:column;gap:6px}.play-button{width:100%;max-width:330px}.direct-link{min-height:40px}}
     .note{margin:0;color:var(--muted);font-size:clamp(12px,2.1vw,14px);line-height:1.6}
     .note span{color:#8cbcb6}
     footer{width:100%;text-align:center;padding:16px 14px max(16px,env(safe-area-inset-bottom));border-top:1px solid #344454;color:#a7bac8;font-size:13px}
@@ -45,14 +51,45 @@
       <h1>Full Platform Demo</h1>
     </header>
     <div class="player">
-      <video id="demo" controls playsinline webkit-playsinline preload="metadata" poster="/fulldemo/brand-preview.jpg" width="1280" height="720" aria-label="AxisX Pro full platform demo video">
-        <source src="/fulldemo/axisx-demo-7d2917a5.mp4" type="video/mp4">
-        <track src="/fulldemo/captions.vtt" kind="captions" srclang="en" label="English (optional)">
-        Your browser does not support embedded video. <a href="/fulldemo/axisx-demo-7d2917a5.mp4">Open the complete video</a>.
+      <video id="demo" src="/fulldemo/axisx-demo-compatible.mp4" controls playsinline webkit-playsinline preload="metadata" poster="/fulldemo/brand-preview.jpg" width="1280" height="720" aria-label="AxisX Pro full platform demo video">
+        Your browser does not support embedded video. <a href="/fulldemo/axisx-demo-compatible.mp4">Open the complete video</a>.
       </video>
     </div>
-    <p class="note"><strong>4:56</strong> <span>·</span> Tap play to watch. Full-screen playback is available.<br>Prototype demonstration using fictional records.</p>
+    <div class="play-actions">
+      <button type="button" class="play-button" id="play-demo" aria-controls="demo"><span id="play-symbol" aria-hidden="true">▶</span><span id="play-label">Play Full Demo</span></button>
+      <a class="direct-link" href="/fulldemo/axisx-demo-compatible.mp4" target="_blank" rel="noopener noreferrer">Open video directly ↗</a>
+    </div>
+    <p class="play-status" role="status" id="play-status" hidden></p>
+    <p class="note"><strong>4:56</strong> <span>·</span> Full-screen playback is available.<br>Prototype demonstration using fictional records.</p>
   </main>
   <footer>© 2027 AxisX Pro · Coming Soon</footer>
+  <script>
+  (() => {
+    const video=document.getElementById('demo');
+    const button=document.getElementById('play-demo');
+    const label=document.getElementById('play-label');
+    const symbol=document.getElementById('play-symbol');
+    const status=document.getElementById('play-status');
+    const setStatus=(message)=>{status.textContent=message;status.hidden=!message;};
+    const refresh=()=>{label.textContent=video.ended?'Play Again':video.paused?'Play Full Demo':'Pause Demo';symbol.textContent=video.paused||video.ended?'▶':'Ⅱ';};
+    const fail=()=>{setStatus('Playback could not start here. Open the video directly, or open this page in Safari and try again.');refresh();};
+    button.addEventListener('click',()=>{
+      if(!video.paused&&!video.ended){video.pause();refresh();return;}
+      setStatus('Starting video…');
+      try {
+        if(video.ended)video.currentTime=0;
+        if(video.error)video.load();
+        const result=video.play();
+        if(result&&typeof result.catch==='function')result.catch(fail);
+      } catch(error){fail();}
+    });
+    video.addEventListener('playing',()=>{setStatus('');refresh();});
+    video.addEventListener('play',refresh);
+    video.addEventListener('pause',()=>{setStatus('');refresh();});
+    video.addEventListener('ended',()=>{setStatus('');refresh();});
+    video.addEventListener('error',fail);
+    refresh();
+  })();
+  </script>
 </body>
 </html>
